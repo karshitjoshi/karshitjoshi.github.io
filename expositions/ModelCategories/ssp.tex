@@ -14,6 +14,8 @@
 \usepackage{tcolorbox}
 \usepackage{tikz-cd}
 \usepackage{enumitem}
+\usetikzlibrary{nfold}
+\usepackage{quiver}
 
 \colorlet{LightGray}{White!90!Periwinkle}
 \colorlet{LightOrange}{Orange!15}
@@ -405,6 +407,165 @@ We shall now leave this discussion to pursue homotopy (co)limits and how to comp
 \subsection{Homotopy (Co)Limits}
 
 \section{Weak Factorisation Systems and Model Categories}
+
+\subsection{Weak Equivalences and Weak Factorisation Systems}
+
+Quillen had eventually asked a specific question which lead him to develop the entire framework of model categories which is precisely, "When does a Gabriel-Zisman style localisation via Calculus of Fractions yield a good homotopy theory to work on ?"
+
+And it is said that the key result that spoke back to him regarding this question is the Dold-Kan Correspondence result of equivalence between Simplicial Objects over some abelian category and Chain complexes over it. We shall now introduce Quillen's model categories and his construction of the homotopy category as a category of homotopy classes of maps between sufficiently fat objects.
+
+As with anything else, We first have to answer the question that when is it exactly that we can consider a class of maps as an accurate representation of "weak equivalences" for our purposes ? In our framework, it would a morphism which preserves property P or acts like an isomorphism on the property P between source and target object. We now give a guideline to properly go through a checklist for this.
+
+\begin{definition}
+	The following hypothesis are generally applied to a class of morphisms which are supposed to be weak equivalences , $\mathcal{W}$ in a category $\mathcal{M}$.
+	\itemize{
+	\item The two-out-of-three property: For any pair of composable morphisms, if any 2 of the 3 are in $\mathcal{W}$ then so is the 3rd one.
+	\item for any composable triple of morphisms 
+		% https://q.uiver.app/#q=WzAsNCxbMSwwLCJcXGJ1bGxldCJdLFsxLDIsIlxcYnVsbGV0Il0sWzAsMSwiXFxidWxsZXQiXSxbMiwxLCJcXGJ1bGxldCJdLFswLDEsImciLDAseyJsYWJlbF9wb3NpdGlvbiI6MzB9XSxbMiwzLCJoZ2YgIiwwLHsibGFiZWxfcG9zaXRpb24iOjMwfV0sWzIsMCwiZiJdLFsyLDEsImdmIiwyXSxbMSwzLCJoIiwyXSxbMCwzLCJoZyJdXQ==
+\[\begin{tikzcd}
+	& \bullet & \\
+	\bullet && \bullet \\
+	& \bullet
+	\arrow["hg", from=1-2, to=2-3]
+	\arrow["g"{pos=0.3}, from=1-2, to=3-2]
+	\arrow["f", from=2-1, to=1-2]
+	\arrow["{hgf }"{pos=0.3}, from=2-1, to=2-3]
+	\arrow["gf"', from=2-1, to=3-2]
+	\arrow["h"', from=3-2, to=2-3]
+\end{tikzcd}\]
+		if $gf,hg \in \mathcal{W}$ then so is $f,g,h,fgh \in \mathcal{W}$.
+	\item The class $\mathcal{W}$ is closed under retracts in the arrow category: given a commutative diagram of the form below.
+		% https://q.uiver.app/#q=WzAsNixbMCwwLCJcXGJ1bGxldCJdLFsxLDAsIlxcYnVsbGV0Il0sWzIsMCwiXFxidWxsZXQiXSxbMCwxLCJcXGJ1bGxldCJdLFsyLDEsIlxcYnVsbGV0Il0sWzEsMSwiXFxidWxsZXQiXSxbMCwxXSxbMSwyXSxbMCwzLCJ0IiwyXSxbMiw0LCJ0Il0sWzMsNV0sWzUsNF0sWzEsNSwicyJdLFswLDIsIiIsMSx7ImN1cnZlIjotMiwibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMyw0LCIiLDEseyJjdXJ2ZSI6MiwibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XV0=
+\[\begin{tikzcd}
+	\bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet
+	\arrow[from=1-1, to=1-2]
+	\arrow[curve={height=-12pt}, equals, nfold, from=1-1, to=1-3]
+	\arrow["t"', from=1-1, to=2-1]
+	\arrow[from=1-2, to=1-3]
+	\arrow["s", from=1-2, to=2-2]
+	\arrow["t", from=1-3, to=2-3]
+	\arrow[from=2-1, to=2-2]
+	\arrow[curve={height=12pt}, equals, nfold, from=2-1, to=2-3]
+	\arrow[from=2-2, to=2-3]
+\end{tikzcd}\]
+		if $s \in \mathcal{W}$ then $t \in \mathcal{W}$.
+	\item $\mathcal{W}$ must contain all identity morphisms.
+	}
+\end{definition}
+
+If one looks at the above requirements from the perspective of actually having a class of morphisms which preserve some invariant/property P then it is reasonable to expect that the above properties also hold for $\mathcal{W}$. The retract criterion essentially just helps us infer that $\mathcal{W}$ must also be closed under projections/restrictions to well-behaved subspaces of the original space.
+
+When Quillen first introduced the definition of a model category, he speaks grave importance of factorisation and lifting properties. These properties were later encapsulated into a categorical concept of a Weak Factorisation System, which we shall try to explore now.
+
+\begin{definition}
+	A Weak Factorisation System $(\mathcal{L},\mathcal{R})$ on a category $\mathcal{C}$ is comprised of $\mathcal{L}$ and $\mathcal{R}$ classes of morphisms such that the following properties hold.
+	\itemize{
+		\item Every morphism in $\mathcal{C}$ may be factored as a morphism in $\mathcal{L}$ followed by a morphism in $\mathcal{R}$.
+			% https://q.uiver.app/#q=WzAsMyxbMCwwLCJcXGJ1bGxldCJdLFsyLDAsIlxcYnVsbGV0Il0sWzEsMSwiXFxidWxsZXQiXSxbMCwxLCJmIl0sWzAsMiwibCBcXGluIFxcbWF0aGNhbHtMfSIsMl0sWzIsMSwiciBcXGluIFxcbWF0aGNhbHtSfSIsMl1d
+\[\begin{tikzcd}
+	\bullet && \bullet \\
+	& \bullet
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["{l \in \mathcal{L}}"', from=1-1, to=2-2]
+	\arrow["{r \in \mathcal{R}}"', from=2-2, to=1-3]
+\end{tikzcd}\]
+\item The morphisms in $\mathcal{L}$ have the left lifting property against morphisms in $\mathcal{R}$. Equivalently morphisms in $\mathcal{R}$ have the right lifting property against morphisms in $\mathcal{L}$. i.e. for any commutative square in the form below.
+	% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXGJ1bGxldCJdLFswLDEsIlxcYnVsbGV0Il0sWzEsMCwiXFxidWxsZXQiXSxbMSwxLCJcXGJ1bGxldCJdLFswLDEsImwgXFxpbiBcXG1hdGhjYWx7TH0iLDJdLFsyLDMsInIgXFxpbiBcXG1hdGhjYWx7Un0iXSxbMCwyXSxbMSwzXSxbMSwyLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XV0=
+\[\begin{tikzcd}
+	\bullet & \bullet \\
+	\bullet & \bullet
+	\arrow[from=1-1, to=1-2]
+	\arrow["{l \in \mathcal{L}}"', from=1-1, to=2-1]
+	\arrow["{r \in \mathcal{R}}", from=1-2, to=2-2]
+	\arrow[dashed, from=2-1, to=1-2]
+	\arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+	admits the dotted morphism such that both the triangles commute.
+\item The classes $\mathcal{L}$ and $\mathcal{R}$ are closed under retracts in the arrow category.
+% https://q.uiver.app/#q=WzAsNixbMCwwLCJcXGJ1bGxldCJdLFsxLDAsIlxcYnVsbGV0Il0sWzIsMCwiXFxidWxsZXQiXSxbMCwxLCJcXGJ1bGxldCJdLFsyLDEsIlxcYnVsbGV0Il0sWzEsMSwiXFxidWxsZXQiXSxbMCwxXSxbMSwyXSxbMCwzLCJ0IiwyXSxbMiw0LCJ0Il0ssfkseverything that i give a fuck about is lost and i do not know what to do ...lIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbMyw0LCIiLDEseyJjdXJ2ZSI6MiwibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XV0=
+\[\begin{tikzcd}
+	\bullet & \bullet & \bullet \\
+	\bullet & \bullet & \bullet
+	\arrow[from=1-1, to=1-2]
+	\arrow[curve={height=-12pt}, equals, nfold, from=1-1, to=1-3]
+	\arrow["t"', from=1-1, to=2-1]
+	\arrow[from=1-2, to=1-3]
+	\arrow["s", from=1-2, to=2-2]
+	\arrow["t", from=1-3, to=2-3]
+	\arrow[from=2-1, to=2-2]
+	\arrow[curve={height=12pt}, equals, nfold, from=2-1, to=2-3]
+	\arrow[from=2-2, to=2-3]
+\end{tikzcd}\]
+i.e. if s in the supposed class of morphisms then so is t.
+	}
+\end{definition}
+
+The above definition should make one feel the way that $\mathcal{L}$ are supposed to be special kind of injections and $\mathcal{R}$ are supposed to be special kind of surjections, and this is the case as one would expect in many different situations wherein this precise diagram shows up when dealing with schemes, topological spaces, and other many mathematical objects. That is precisely the motivation for the above definition. You ideally want $\mathcal{L}$ to be special injections which act as injections on the property P of the source object and $\mathcal{R}$ to be special surjections which act as surjections on the property P on the target object. One thing to note is that these "special" injections or surjections may not be injective or surjective or epimorphisms or monomorphisms in the first place but be such with extra conditions which makes the fibration and cofibration class of maps a subset of the injective and surjective maps. It really just needs to act "like" injective or surjective morphism on the property P which is concretely characterised by the lifting criterion. This also helps us to concretely think about what is it that we precisely want when we require cofibrations and fibrations class of morphisms along with the weak equivalences when we are trying to find a model structure in our category that matches our intuitive expectation of a homotopy theory of P existing in our category.
+
+Originally, Quillen did not include the retract requirement and called the structure which does satisfy the retract requirement as "closed model categories". The usage of the terminology closed might be confusing but should be cleared as we present the following theorem.
+
+\begin{theorem}
+	(retract argument) Suppose $f = r\cdot l$ and f has the left lifting property against r. Then f is a retract of its left factor $l$. The below two diagrams essentially prove the claim.
+	% https://q.uiver.app/#q=WzAsMTAsWzAsMCwiXFxidWxsZXQiXSxbMCwxLCJcXGJ1bGxldCJdLFsxLDAsIlxcYnVsbGV0Il0sWzEsMSwiXFxidWxsZXQiXSxbMywwLCJcXGJ1bGxldCJdLFszLDEsIlxcYnVsbGV0Il0sWzQsMCwiXFxidWxsZXQiXSxbNSwwLCJcXGJ1bGxldCJdLFs1LDEsIlxcYnVsbGV0Il0sWzQsMSwiXFxidWxsZXQiXSxbMCwxLCJmIiwyXSxbMiwzLCJyIFxcaW4gXFxtYXRoY2Fse1J9Il0sWzAsMiwibCBcXGluIFxcbWF0aGNhbHtMfSJdLFsxLDMsIiIsMSx7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzEsMiwidCIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFs0LDUsImYiLDJdLFs0LDYsIiIsMSx7ImxldmVsIjoyLCJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJub25lIn19fV0sWzYsNywiIiwxLHsibGV2ZWwiOjIsInN0eWxlIjp7ImhlYWQiOnsibmFtZSI6Im5vbmUifX19XSxbNyw4LCJmIl0sWzUsOSwidCIsMl0sWzksOCwiciIsMl0sWzYsOSwibCBcXGluIFxcbWF0aGNhbHtMfSIsMl1d
+\[\begin{tikzcd}
+	\bullet & \bullet && \bullet & \bullet & \bullet \\
+	\bullet & \bullet && \bullet & \bullet & \bullet
+	\arrow["{l \in \mathcal{L}}", from=1-1, to=1-2]
+	\arrow["f"', from=1-1, to=2-1]
+	\arrow["{r \in \mathcal{R}}", from=1-2, to=2-2]
+	\arrow[equals, nfold, from=1-4, to=1-5]
+	\arrow["f"', from=1-4, to=2-4]
+	\arrow[equals, nfold, from=1-5, to=1-6]
+	\arrow["{l \in \mathcal{L}}"', from=1-5, to=2-5]
+	\arrow["f", from=1-6, to=2-6]
+	\arrow["t"{description}, dashed, from=2-1, to=1-2]
+	\arrow[equals, nfold, from=2-1, to=2-2]
+	\arrow["t"', from=2-4, to=2-5]
+	\arrow["r"', from=2-5, to=2-6]
+\end{tikzcd}\]
+\end{theorem}
+
+Hence, if every morphism can be factored into right and left morphisms then if f has a left lifting property then it automatically becomes a left morphism because it is a retract of a left morphism by the above theorem. This results in a system wherein you really only need to know 1 part of a Weak Factorisation System, either left or right, because we can fill the other part automatically by taking the class of morphisms which have the right/left lifting property against the known class of morphisms respectively. Note that to have this ability, we strongly require the 3rd condition and the above theorem respectively.
+
+Now we define trivial cofibrations which is just the intersection of weak equivalences and cofibration class of morphisms, and similarly we can also define trivial fibrations.
+
+For Model Categories, the weak factorisation system that we require is one of the two, ($\mathcal{W}$ $\cap$ Cof,Fib) or (Cof,$\mathcal{W}$ $\cap$ Fib). Hence, you can get the model structure as soon as you are aware of any 2 out of the 3, that are Weak Equivalences, Fibrations and Cofibrations.
+
+The weak factorisation system definition also allows each class of maps to satisfy some of the closure properties as we write below.
+
+\begin{theorem}
+	Let $\mathcal{L}$ be the class of maps characterised by the lifting property against another class of maps $\mathcal{R}$. Then $\mathcal{L}$ contains the isomorphisms and is closed under coproduct, pushout, retract, and (transfinite) composition.
+
+	[PROOF TO BE WRITTEN]
+\end{theorem}
+
+Often times, in good situations the factorisation of each map will also be "functorial" in the sense of having factorisation functors on the arrow category. We make this much more precise in the following definition.
+
+\begin{definition}
+	A functorial factorisation on a category $\mathcal{C}$ is given by a functor $\mathcal{C}^{2} \rightarrow \mathcal{C}^{2}$, from the category of arrows of $\mathcal{C}$ to category of composable pair of arrows in $\mathcal{C}$.
+
+	% https://q.uiver.app/#q=WzAsMTAsWzAsMSwiWCJdLFswLDIsIlkiXSxbMSwxLCJaIl0sWzEsMiwiVyJdLFszLDAsIlgiXSxbMywxLCJFZiJdLFs0LDEsIkVnIl0sWzQsMCwiWiJdLFszLDIsIlkiXSxbNCwyLCJXIl0sWzAsMSwiZiIsMl0sWzAsMiwidSJdLFsyLDMsImciLDJdLFsxLDMsInYiXSxbNyw2LCJMZyIsMl0sWzQsNSwiTGYiXSxbNSw2LCJFKHUsdikiLDJdLFs1LDgsIlJmIl0sWzYsOSwiUmciLDJdLFs4LDksInYiLDJdLFs0LDgsIiIsMSx7ImN1cnZlIjoyfV0sWzcsOSwiIiwxLHsiY3VydmUiOi0yfV0sWzQsNywidSJdLFsyLDUsIiIsMCx7InNob3J0ZW4iOnsic291cmNlIjoyMCwidGFyZ2V0IjoyMH0sInN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1hcHMgdG8ifX19XV0=
+\[\begin{tikzcd}
+	&&& X & Z \\
+	X & Z && Ef & Eg \\
+	Y & W && Y & W
+	\arrow["u", from=1-4, to=1-5]
+	\arrow["Lf", from=1-4, to=2-4]
+	\arrow[curve={height=12pt}, from=1-4, to=3-4]
+	\arrow["Lg"', from=1-5, to=2-5]
+	\arrow[curve={height=-12pt}, from=1-5, to=3-5]
+	\arrow["u", from=2-1, to=2-2]
+	\arrow["f"', from=2-1, to=3-1]
+	\arrow[between={0.2}{0.8}, maps to, from=2-2, to=2-4]
+	\arrow["g"', from=2-2, to=3-2]
+	\arrow["{E(u,v)}"', from=2-4, to=2-5]
+	\arrow["Rf", from=2-4, to=3-4]
+	\arrow["Rg"', from=2-5, to=3-5]
+	\arrow["v", from=3-1, to=3-2]
+	\arrow["v"', from=3-4, to=3-5]
+\end{tikzcd}\]
+\end{definition}
 
 \section{Infinity Categories}
 
