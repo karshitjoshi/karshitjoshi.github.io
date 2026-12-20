@@ -160,14 +160,22 @@ It is a natural desire to study functors which are not homotopical. However, whe
 This also alludes to being related to derived functors in the homological algebra sense. We are eventually heading towards that direction. Now we introduce the definition of a left derived functor which won't just yet make any sense but its better to go through the definition first and then realise it.
 
 \begin{definition}
-	A \textbf{left derived functor} of $F:\mathcal{C} \rightarrow \mathcal{D}$ is a homotopical functor $\mathcal{L}F: \mathcal{M} \rightarrow \mathcal{N}$ along with a natural transformation $\tau:\mathcal{L}F \Rightarrow F$ such that $L_{\mathcal{D}}\tau: \tau \circ \mathcal{L}F \Rightarrow L_{\mathcal{D}} \circ F$. the last operation is also better known as "whiskering" ,i.e. left derived functor is a direct lift of the total left derived functor along the localisation functor.
+	A \textbf{left derived functor} of $F:\mathcal{C} \rightarrow \mathcal{D}$ is a homotopical functor $\mathcal{L}F: \mathcal{C} \rightarrow \mathcal{D}$ along with a natural transformation $\tau:\mathcal{L}F \Rightarrow F$ such that $L_{\mathcal{D}}\tau: L_{\mathcal{D}} \circ \mathcal{L}F \Rightarrow L_{\mathcal{D}} \circ F$ and the functor $L_{\mathcal{D}} \circ \mathcal{L}F$ constitute a total left derived functor. the last operation is also better known as "whiskering" ,i.e. left derived functor is a direct lift of the total left derived functor along the localisation functor.
 \end{definition}
 
-The total left derived functor is essentially nothing but the induced functor between the homotopy categories from the functor between the homotopical categories. In classical notion, this will only occur when the functor respects the weak equivalences that we have chosen ,i.e. the functor is well-defined on the isomorphism classes of objects equivalently F is not a homotopy functor. The main problem is that most functors that we are aware of ,i.e. $Hom(-,A)$, $-\otimes A $ do not respect the quasi-isomorphisms in the category chain complexes. This tells you that a total left derived functor. Now, borrowing the intuition for a Kan Extension, One can realise that this is precisely the problem that we would like to solve which is why the goal is to find the total left derived functor ,i.e. the best approximation of F. We now introduce some more definitions which are directly motivated from the topology.
+The total left derived functor is essentially nothing but the induced functor between the homotopy categories from the functor between the homotopical categories. In classical notion, this will only occur when the functor respects the weak equivalences that we have chosen ,i.e. the functor is well-defined on the isomorphism classes of objects equivalently F is not a homotopy functor. The main problem is that most functors that we are aware of ,i.e. $Hom(-,A)$, $-\otimes A $ do not respect the quasi-isomorphisms in the category chain complexes. This tells you that a total left derived functor. Now, borrowing the intuition for a Kan Extension, One can realise that this is precisely the problem that we would like to solve which is why the goal is to find the total left derived functor ,i.e. the best approximation of F. We now introduce some more definitions which are directly motivated from the topology and homological algebra.
 
 \begin{definition}
 	A \textbf{left deformation} on a homotopical category $\mathcal{C}$ consists of an endofunctor $\mathcal{Q}$ together with a natural "weak equivalence", not natural isomorphism instead its a natural isomorphism as a homotopical endofunctor on the homotopy category $q: \mathcal{Q} \Leftrightarrow 1$.
 \end{definition}
+
+\begin{definition}
+	Let $\mathcal{C}$ and $\mathcal{D}$ be homotopical categories. A left deformation for a functor $F: \mathcal{C} \rightarrow \mathcal{D}$ consists of a left deformation of $\mathcal{C}$ such that F is homotopical when restricted on the image of the left deformation of $\mathcal{C}$.
+\end{definition}
+
+\begin{theorem}
+Suppose $F$ has a left deformation $Q$ between homotopical categories. Then $F \circ Q$ is a left derived functor of $F$.
+\end{theorem}
 
 We are already tip-toeing into the deep waters of model categories, as we go into the following example which considers the weak factorisation system. If $\mathcal{M}$ is a model category with a functorial cofibration-trivial fibration factorisation, then the action of this factorisation on arrows of the form $\phi \rightarrow x$ produces a functor $\mathcal{Q}$ whose image lands in the subcategory of cofibrant objects with natural weak equivalence $q_x: Qx \sim x$. I just copied the previous example verbatim from Riehl's book but I believe this is an important example to look at.
 
@@ -406,6 +414,15 @@ We shall now leave this discussion to pursue homotopy (co)limits and how to comp
 
 \subsection{Homotopy (Co)Limits}
 
+Now, as we discussed earlier. The definition of Homotopy (Co) Limits for us is pretty straightforward as below.
+
+\begin{definition}
+Homotopy Colimit is the left derived functor of the colimit functor.
+Homotopy Limit is the right derived functor of the limit functor.
+\end{definition}
+
+There is a an explicit way to get the deformations in the functor category $\mathcal{C}^{J}$ using what are called bar and co-bar constructions. Because of Theorem 2.8, we will be able to construct homotopy limits and colimits directly by using these constructions.
+
 \section{Weak Factorisation Systems and Model Categories}
 
 \subsection{Weak Equivalences and Weak Factorisation Systems}
@@ -501,7 +518,7 @@ i.e. if s in the supposed class of morphisms then so is t.
 	}
 \end{definition}
 
-The above definition should make one feel the way that $\mathcal{L}$ are supposed to be special kind of injections and $\mathcal{R}$ are supposed to be special kind of surjections, and this is the case as one would expect in many different situations wherein this precise diagram shows up when dealing with schemes, topological spaces, and other many mathematical objects. That is precisely the motivation for the above definition. You ideally want $\mathcal{L}$ to be special injections which act as injections on the property P of the source object and $\mathcal{R}$ to be special surjections which act as surjections on the property P on the target object. One thing to note is that these "special" injections or surjections may not be injective or surjective or epimorphisms or monomorphisms in the first place but be such with extra conditions which makes the fibration and cofibration class of maps a subset of the injective and surjective maps. It really just needs to act "like" injective or surjective morphism on the property P which is concretely characterised by the lifting criterion. This also helps us to concretely think about what is it that we precisely want when we require cofibrations and fibrations class of morphisms along with the weak equivalences when we are trying to find a model structure in our category that matches our intuitive expectation of a homotopy theory of P existing in our category.
+The above definition should make one feel the way that $\mathcal{L}$ are supposed to be special kind of surjections and $\mathcal{R}$ are supposed to be special kind of injections, and this is the case as one would expect in many different situations wherein this precise diagram shows up when dealing with schemes, topological spaces, and other many mathematical objects. That is precisely the motivation for the above definition. You ideally want $\mathcal{L}$ to be special injections which act as injections on the property P of the source object and $\mathcal{R}$ to be special surjections which act as surjections on the property P on the target object. One thing to note is that these "special" injections or surjections may not be injective or surjective or epimorphisms or monomorphisms in the first place but be such with extra conditions which makes the fibration and cofibration class of maps a subset of the injective and surjective maps. It really just needs to act "like" injective or surjective morphism on the property P which is concretely characterised by the lifting criterion. This also helps us to concretely think about what is it that we precisely want when we require cofibrations and fibrations class of morphisms along with the weak equivalences when we are trying to find a model structure in our category that matches our intuitive expectation of a homotopy theory of P existing in our category.
 
 Originally, Quillen did not include the retract requirement and called the structure which does satisfy the retract requirement as "closed model categories". The usage of the terminology closed might be confusing but should be cleared as we present the following theorem.
 
@@ -566,6 +583,143 @@ Often times, in good situations the factorisation of each map will also be "func
 	\arrow["v"', from=3-4, to=3-5]
 \end{tikzcd}\]
 \end{definition}
+
+This is pretty powerful as this allows us to get fibrant and cofibrant replacement functors by splitting the functorial factorisation functor into 2 seperate functors for each of the squares.\footnote{This is not equivalent to having a pair of functors because one would not know if they are composable.} Now we shall trty to understand how Quillen defines the homotopy relation between morphisms starting by the following definition.
+
+\begin{definition}
+	An object is called Fibrant/Cofibrant if the unique map from the Initial Object/Our Object to Our Object/the Terminal Object is a Fibration/Cofibration respectively.
+\end{definition}
+
+\begin{definition}
+	Assuming the Functorial Factorisation as before, We can define Fibrant and Cofibrant Replacement functors $R:\mathcal{C} \rightarrow \mathcal{C}$ and $Q:\mathcal{C} \rightarrow \mathcal{C}$, which also possess the natural weak equivalent transformations with the $1_{\mathcal{C}}$. This can easily be achieved by just factorising the unique map from/to the initial object/terminal object respectively.
+\end{definition}
+
+Now, we really get into the main framework here wherein we try to define cylinder and path objects in this framework. There are 2 ways of looking at it which I shall try to convey as clearly as possible.
+
+\begin{definition}
+	Let A be any object in our model category. A \textbf{cylinder object} for A is given by the middle object in the following factorisation.
+
+% https://q.uiver.app/#q=WzAsNixbMCwwLCJBIFxcc3FjdXAgQSJdLFsyLDAsIkEiXSxbMSwxLCJDeWwoQSkiXSxbNCwxLCJBIFxcc3FjdXAgQSJdLFs1LDEsIkEiXSxbNSwwLCJDeWwoQSkiXSxbMCwxLCIoMV97QX0sMV97QX0pIl0sWzAsMiwiIiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibW9ubyJ9fX1dLFsyLDEsIlxcc2ltIiwyLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzMsNCwiKDFfe0F9LDFfe0F9KSIsMl0sWzUsNCwiIiwwLHsic3R5bGUiOnsiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzMsNSwiIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibW9ubyJ9LCJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XV0=
+\[\begin{tikzcd}
+	{A \sqcup A} && A &&& {Cyl(A)} \\
+	& {Cyl(A)} &&& {A \sqcup A} & A
+	\arrow["{(1_{A},1_{A})}", from=1-1, to=1-3]
+	\arrow[tail, from=1-1, to=2-2]
+	\arrow[two heads, from=1-6, to=2-6]
+	\arrow["\sim"', two heads, from=2-2, to=1-3]
+	\arrow[dashed, tail, from=2-5, to=1-6]
+	\arrow["{(1_{A},1_{A})}"', from=2-5, to=2-6]
+\end{tikzcd}\]
+
+A \textbf{path object} for A is given by the middle object in the following factorisation.
+% https://q.uiver.app/#q=WzAsNixbMCwxLCJBIl0sWzIsMSwiQSBcXHRpbWVzIEEiXSxbMSwwLCJwYXRoKEEpIl0sWzQsMCwiQSJdLFs0LDEsInBhdGgoQSkiXSxbNSwwLCJBIFxcdGltZXMgQSJdLFswLDEsIigxX3tBfSwxX3tBfSkiXSxbMCwyLCJcXHNpbSIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1vbm8ifX19XSxbMiwxLCIiLDIseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMyw0LCJcXHNpbSIsMix7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Im1vbm8ifX19XSxbNCw1LCIiLDIseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifSwiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzMsNSwiKDFfe0F9LDFfe0F9KSJdXQ==
+\[\begin{tikzcd}
+	& {path(A)} &&& A & {A \times A} \\
+	A && {A \times A} && {path(A)}
+	\arrow[two heads, from=1-2, to=2-3]
+	\arrow["{(1_{A},1_{A})}", from=1-5, to=1-6]
+	\arrow["\sim"', tail, from=1-5, to=2-5]
+	\arrow["\sim", tail, from=2-1, to=1-2]
+	\arrow["{(1_{A},1_{A})}", from=2-1, to=2-3]
+	\arrow[dashed, two heads, from=2-5, to=1-6]
+\end{tikzcd}\]
+\end{definition}
+
+Notice how the redrawing of the diagrams above has given us a similar situation that we have discussed before. That is because the way we have picked a weak factorisation system itself is very "wishful". What I mean by this is that looking at the different redrawing of the diagrams, it is clear that what we wanted was a kind of "homotopy" that was very similar to how we deal with homotopy in the category of topological spaces.
+
+In that perspective, we know that we fatten up an object by taking its product with the interval. Hence, the categorical way to find a "fattened" object which can accomodate the coproduct data is by finding an object which is weakly equivalent to our object but the weak equivalence is also a fibration, hence the heuristic that it is a fattened object. Which is precisely what we try to do.
+
+Similarly, We do the dual thing for the product as shown above.
+
+We now proceed to define left and right homotopies where a lot of our familiarity with topological spaces will come into the picture.
+
+\begin{definition}
+Consider a parallel pair of maps f,g from $A$ to $B$. A left homotopy $H$ from f to g is given the by a map from the cylinder object of A to B extending $(f,g): A \sqcup A \rightarrow B$. i.e.
+
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJBIl0sWzIsMCwiQSJdLFsxLDAsIkN5bChBKSJdLFsxLDEsIkIiXSxbMCwyLCJpXzAiXSxbMSwyLCJpXzEiLDJdLFsyLDMsIkgiXSxbMCwzLCJmIiwyXSxbMSwzLCJnIl1d
+\[\begin{tikzcd}
+	A & {Cyl(A)} & A \\
+	& B
+	\arrow["{i_0}", from=1-1, to=1-2]
+	\arrow["f"', from=1-1, to=2-2]
+	\arrow["H", from=1-2, to=2-2]
+	\arrow["{i_1}"', from=1-3, to=1-2]
+	\arrow["g", from=1-3, to=2-2]
+\end{tikzcd}\]
+In which case, we write that f is left homotopic to g.
+A right homotopy between maps f and g is defined in the following sense.
+% https://q.uiver.app/#q=WzAsNCxbMSwxLCJwYXRoKEEpIl0sWzAsMSwiQiJdLFsyLDEsIkIiXSxbMSwwLCJBIl0sWzAsMSwicF8wIl0sWzAsMiwicF8xIiwyXSxbMywxLCJmIiwyXSxbMywyLCJnIl0sWzMsMCwiSyJdXQ==
+\[\begin{tikzcd}
+	& A & \\
+	B & {path(B)} & B
+	\arrow["f"', from=1-2, to=2-1]
+	\arrow["K", from=1-2, to=2-2]
+	\arrow["g", from=1-2, to=2-3]
+	\arrow["{p_0}", from=2-2, to=2-1]
+	\arrow["{p_1}"', from=2-2, to=2-3]
+\end{tikzcd}\]
+Similarly, we say that f and g are right homotopic if the above situation occurs.
+\end{definition}
+
+The two different ways of looking at homotopies can realised in the category of topological spaces by considering how the definition of homotopy translates along the Product-Hom adjunction for locally compact spaces. The two definitions we see there are precisely left and right homotopies.
+
+\begin{proposition}
+	If $A$ and $B$ are cofibrant and fibrant respectively then left and right homotopies give an equivalence relations on the set $Hom(A,B)$ of arrows and moreover these relations conincide.
+	[PROOF TO BE WRITTEN]
+\end{proposition}
+
+\begin{proposition}
+	Suppose f,g are left or right homotopic arrows and consider maps k,h which can be used to precompose and postcompose respectively. Then kfh, kgh are also left or right homotopic respectively.
+	[PROOF TO BE WRITTEN]
+\end{proposition}
+
+\begin{proposition}
+	If f is a map between objects which are both fibrant and cofibrant then f is a weak equivalence if and only if it has a homotopy inverse.
+\end{proposition}
+
+\subsection{Homotopy Category of a Model Category}
+
+Now, we shall try to see that the category of fractions $\mathcal{C}[\mathcal{W}^{-1}]$, which we have explored before, is actually equivalent to the homotopy category of a model category denoted by $h\mathcal{C}_{cf}$ of fibrant-cofibrant objects(i.e. Objects which are both fibrant and cofibrant) and homotopy classes of maps.
+
+\begin{definition}
+	For any model category $\mathcal{C}$, there is a category $h\mathcal{C}_{cf}$ whose:
+	\itemize
+\item objects are fibrant-cofibrant objects in M
+\item morphisms is the set of homotopy classes of maps from A to B. i.e. quotiented by the equivalence relations imposed by homotopy relation.
+\end{definition}
+
+\begin{definition}
+	The homotopy category $Ho\mathcal{C}$ of a model category $\mathcal{C}$ is defined by the following way.
+	\itemize
+\item Objects are the same objects of $\mathcal{C}$
+\item Morphisms are defined by $Ho\mathcal{C}(A,B) := M(RQA,RQB)/\sim$
+	, where $\sim$ is the homotopy equivalence relation from the model category.
+\end{definition}
+
+\begin{theorem}
+	For any model category M, the category of fractions $\mathcal{C}[\mathcal{W}^{-1}]$ is isomorphic to $Ho\mathcal{C}$.
+	[PROOF TO BE WRITTEN]
+\end{theorem}
+
+As a corollary, it is easy to see that the only maps which are inverted are the weak equivalences. It is very important to realise this proof completely as it can help to understand how we concretely characterise the inverses which we just formally introduced in the calculus of fractions in our new homotopy category.
+
+\begin{theorem}
+	The category of simplicial sets admits a model structure where 
+	\itemize
+\item weak equivalences are simplicial maps which induce a weak homotopy equivalence between the geometric realisations of said objects.
+\item cofibrations are monomorphisms.
+\item fibrations are \textbf{Kan Fibrations}, which are characterised by the maps which have the right lifting property against all horn inclusions. i.e.
+	% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXExhbWJkYV9rXm4iXSxbMCwxLCJcXERlbHRhXm4iXSxbMSwwLCJYIl0sWzEsMSwiWSJdLFswLDEsIlxcc2ltIiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoibW9ubyJ9fX1dLFsyLDMsIiIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFswLDJdLFsxLDNdLFsxLDIsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+\[\begin{tikzcd}
+	{\Lambda_k^n} & X \\
+	{\Delta^n} & Y
+	\arrow[from=1-1, to=1-2]
+	\arrow["\sim"', tail, from=1-1, to=2-1]
+	\arrow[two heads, from=1-2, to=2-2]
+	\arrow[dashed, from=2-1, to=1-2]
+	\arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+\end{theorem}
 
 \section{Infinity Categories}
 
