@@ -4,9 +4,11 @@
 \contentsline {subsection}{\numberline {2.1}Homotopical Categories and Derived Functors}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Enriched Category Theory}{10}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Homotopy (Co)Limits}{15}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Weak Factorisation Systems and Model Categories}{15}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Weak Equivalences and Weak Factorisation Systems}{15}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Homotopy Category of a Model Category}{20}{subsection.3.2}%
-\contentsline {section}{\numberline {4}Infinity Categories}{21}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Introduction}{21}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Infinity Categorical (Co)Limits}{26}{subsection.4.2}%
+\contentsline {section}{\numberline {3}Weak Factorisation Systems and Model Categories}{16}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Weak Equivalences and Weak Factorisation Systems}{16}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Homotopy Category of a Model Category}{21}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Infinity Categories}{22}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Introduction}{22}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Infinity Categorical (Co)Limits}{27}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Animae}{28}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Pointed Animae, Suspensions and Loops}{28}{subsection.4.4}%

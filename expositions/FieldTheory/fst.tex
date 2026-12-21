@@ -1,0 +1,92 @@
+\documentclass{article}
+
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{thmtools}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{framed}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+
+\colorlet{LightGray}{White!90!Periwinkle}
+\colorlet{LightOrange}{Orange!15}
+\colorlet{LightGreen}{Green!15}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\declaretheoremstyle[name=Theorem,]{thmsty}
+\declaretheorem[style=thmsty,numberwithin=section]{theorem}
+\tcolorboxenvironment{theorem}{colback=LightGray}
+
+\declaretheoremstyle[name=Proposition,]{prosty}
+\declaretheorem[style=prosty,numberlike=theorem]{proposition}
+\tcolorboxenvironment{proposition}{colback=LightOrange}
+
+\declaretheoremstyle[name=Principle,]{prcpsty}
+\declaretheorem[style=prcpsty,numberlike=theorem]{principle}
+\tcolorboxenvironment{principle}{colback=LightGreen}
+
+\setstretch{1.2}
+\geometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt
+}
+
+% ------------------------------------------------------------------------------
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% Cover Page and ToC
+% ------------------------------------------------------------------------------
+
+\title{ \normalsize \textsc{}
+		\\ [2.0cm]
+		\HRule{1.5pt} \\
+		\LARGE \textbf{\uppercase{Topological Field Theory}
+		\HRule{2.0pt} \\ [0.6cm] \LARGE{INCOMPLETE} \vspace*{10\baselineskip}}
+		}
+\date{}
+\author{\textbf{Author} \\ 
+		Karshit Joshi \\
+		Chennai Mathematical Institute \\
+		21st December 2026}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Preliminaries}
+I started writing these notes as a part of reading project supervised by Prof. Ronak Soni. We initially planned on reading "Lectures on Field Theory and Topology"\cite{Eg} by Daniel Freed. That is what you will find me writing about and following on the nose. These are just notes for my own discipline which I want to upkeep and maintain to record my understanding of the subject. These notes might also contain questions, answers believed, answers checked and my own intuition/heuristic understanding of the subject.
+
+All the mistakes made in these notes are completely mine and you may email me about them so that I can take a better look at them.
+
+%I am extremely grateful to Prof. Ronak Soni for providing this opportunity to learn and cover this book under his guidance which could not have been possible without him. Seriously, the index of the book was really really scary to me so I never tried opening it further even read it until we started the reading project.
+I am very grateful to Prof. Ronak Soni for his guidance, ideas and time during the discussions and the reading project as a whole.
+
+\newpage
+\section{Bordism and Topological Field Theories}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% Reference and Cited Works
+% ------------------------------------------------------------------------------
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% ------------------------------------------------------------------------------
+
+\end{document}

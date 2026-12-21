@@ -82,6 +82,8 @@
 This is an exposition written by me to take notes of what I read about Model Categories and certain ideas that I think are very useful while reading Model Categories.Any mistakes made in this exposition is purely mine and please report them to [karshitkjoshi@cmi.ac.in].I am mostly using "Homotopical Algebra" by Daniel Quillen\cite{Qui},"Model Categories" by Mark Hovey\cite{Hov} and "Categorical Homotopy Theory" by Emily Riehl\cite{Rhl} as my primary resources to read about the topic from, and will try my best to mention any other resources that I use along the way in the bibliography.(11th October 2026) I have decided that I shall write about infinity categories and its relation to topological spaces along with model categories and also focus on quasi-category model of infinity category, for which my primary resource is this playlist of this course\cite{High} and "A short course on Infinity Categories" by Moritz Groth\cite{Short}.I am grateful to Chennai Mathematical Institute to expose me to the resources and wonderful people that helped me during this writing
 
 I am very grateful to Prof. Aditya Karnataki, who encouraged me to write this exposition and introducing me to writing exposition which led me to find an appreciation for writing mathematical expositions.
+
+I am also very grateful to Prof. Ronno Das, who guided me through stable homotopy theory and operads which helped deepen my understanding which I hope reflects in the exposition. I might try to expand this exposition into Stable Homotopy Theory under his guidance.
 \newpage
 
 \section{Derived Functors}
@@ -423,6 +425,35 @@ Homotopy Limit is the right derived functor of the limit functor.
 
 There is a an explicit way to get the deformations in the functor category $\mathcal{C}^{J}$ using what are called bar and co-bar constructions. Because of Theorem 2.8, we will be able to construct homotopy limits and colimits directly by using these constructions.
 
+\begin{definition}
+	Recall that $\mathcal{C}$ being tensored over $\mathcal{V}$ gives a bifunctor $- \otimes -:\mathcal{V} \times \mathcal{C} \rightarrow \mathcal{C}$.
+
+	Given two functors $G: \mathcal{J}^{op} \rightarrow sSet$ and $F: \mathcal{J} \rightarrow \mathcal{C}$. The two sided bar construction is a simplicial object $B_\cdot(G,J,F)$ such that 
+	\begin{center}
+		$B_n(G,J,F):= \bigsqcup\limits_{d_0 \rightarrow d_1 \rightarrow ... \rightarrow d_n \in \mathcal{J}} Gd_n \otimes Fd_0$.
+	\end{center}
+	The degeneracy maps just take an n-string of maps and convert it into (n+1)-string of maps by adding the identity map for any of the objects in the string.
+	\newline
+	The inner face maps just take an n-string of maps and convert it into (n-1)-string of maps by composing any 2 composable pair of maps in the string.
+	\newline
+	The 0th face map is taken by just applying the functor $Gd_n \otimes F(-)$ on the morphism $d_0 \rightarrow d_1$.
+	\newline
+	The nth face map is taken by just applying the functor $G(-) \otimes Fd_0$ on the morphism $d_{n-1} \rightarrow d_n$.
+	\newline
+	Since every simplicial object has a geometric realisation, we call the geometric realisation of the above simplicial object as the Bar Construction.
+\end{definition}
+
+Using the next theorem, we can easily calculate homotopy limits/colimits.
+
+\begin{theorem}
+	Let $F:\mathcal{J} \rightarrow \mathcal{C}$ be a functor , then
+	\begin{center}
+		$hocolim(F) \cong B(\star,J,Q \circ F)$ \& $holim \cong B(\star,J,R \circ F)$.
+	\end{center}
+\end{theorem}
+
+This ends our discussion on homotopy limits and colimits.
+
 \section{Weak Factorisation Systems and Model Categories}
 
 \subsection{Weak Equivalences and Weak Factorisation Systems}
@@ -721,6 +752,13 @@ As a corollary, it is easy to see that the only maps which are inverted are the 
 \end{tikzcd}\]
 \end{theorem}
 
+After this discussion on Model Categories. It is extremely beneficial that one takes a look at the development of Derived Functors in the new eyes of the framework of Model Categories and works out some explicit examples to completely understand how everything comes together to achieve what we set out to do.
+
+Now, one can also realise that you will always find an "infinity" category wherever you find a model structure due to the way we have defined homotopies and some properties of pushouts. Those allow us to treat cylinders as objects themselves and consider homotopies between them which lead to the higher notion of homotopies between homotopies. One can recursively continue this process to find the heuristic existence of an "infinity" category.
+
+One can try to build an axiomatic framework on top of the infinity category ideas which would result in a synthetic theory of algebraic topology which is much much more intuitive and handy to work with instead of model categories. Homotopy Pushouts and Pullbacks are much easier to compute and due to this, often times we do not refer to model categories and instead just work with the axiomatic framework altogether. The axiomatic framework that we describe above is the replacement of sets with "infinity groupoids" and replacement of blunt equalities with witnesses of equalities as objects themselves, such a framework often known in literature as "Animae" or "Anima".
+
+Hence, Model Categories are best used to find homotopy theories in places where it is not perhaps easy to witness, but once we have completely realised the homotopy structure in the category. We can study it much better using the infinity category framework as we will see ahead and maybe study Stable Homotopy Theory using it.
 \section{Infinity Categories}
 
 \subsection{Introduction}
@@ -868,6 +906,72 @@ One can dually define the cocone which is also useful the construction of colimi
 \end{definition}
 
 One can now realise that limits are unique upto canonical equivalence. Thus the category of limit cones over a functor is a contractible space.
+
+The utmost essential heuristic to keep in mind while dealing with infinity categories is that equality is no longer absolute. You require a witness/path/homotopy to characterize an equality. Thus whenever actually computing the limit/colimit, replacing the equality condition with finding/creating paths is the correct way to create limits and colimits in the infinity category always.
+
+\subsection{Animae}
+
+What we essentially mean by Animae is an alternate foundation which takes the information of 2 objects being equal as an element/witness/object instead of just identifying them. This helps a lot in dealing with a lot of homotopy theoretic constructions.
+
+[Definitions and Axiomatic Framework of Animae to be written]
+[Equivalence of Anima and Topological Spaces]
+[Preservation of pushouts and pullbacks by $\prod_{\infty}$]
+
+\subsection{Pointed Animae, Suspensions and Loops}
+
+We shall now define suspensions, cofibers, loop spaces and fibers directly in the $\infty$-category $An_\star$ (category of pointed anima and basepoint preserving maps) by their universal properties.
+
+\begin{definition}
+	A pointed anima is a pair $(X,x)$ consisting of an anima  $X$ and a point $x \in X$. A morphism of pointed anima $f:(X,x) \rightarrow (Y,y)$ consists of a map $f: X \rightarrow Y$ along with an identification of $f(x)$ and $y$. 
+\end{definition}
+
+Notice that due to the requirement of a basepoint, $An_\star$ now also contains a zero object which is just the singleton anima.Therefore, it gives us the null map from any object to any other map as the unique map which factors through the zero object.
+
+\begin{definition}
+	A null sequence in $An_\star$ is a sequence of morphisms 
+	% https://q.uiver.app/#q=WzAsMyxbMCwwLCJYIl0sWzEsMCwiWSJdLFsyLDAsIloiXSxbMCwxLCJmIl0sWzEsMiwiZyJdXQ==
+\[\begin{tikzcd}
+	X & Y & Z
+	\arrow["f", from=1-1, to=1-2]
+	\arrow["g", from=1-2, to=1-3]
+\end{tikzcd}\]
+	equipped with an identification/homotopy $g \circ f = 0$ , called a null homotopy often. Equivalently it is a commutative square of the following form.
+	% https://q.uiver.app/#q=WzAsNCxbMCwwLCJYIl0sWzEsMCwiWSJdLFsxLDEsIloiXSxbMCwxLCIwIl0sWzAsMSwiZiJdLFsxLDIsImciXSxbMCwzXSxbMywyXV0=
+\[\begin{tikzcd}
+	X & Y \\
+	0 & Z
+	\arrow["f", from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow["g", from=1-2, to=2-2]
+	\arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+Such a nullsequence is called:
+\itemize
+\item a fiber sequence if the above square is a pullback square in $An_\star$. In which case we call X the fiber of g and $X \simeq fib(g)$.
+\item a cofiber sequence if the same square is a pushout square in $An_\star$. In this case we call Z the cofiber of f and $Z \simeq cofib(f)$.
+\end{definition}
+
+For pointed animae $U,V \in An_\star$, we write 
+\begin{center}
+	$[U,V]_\star := \pi_0 Hom_{An_\star}(U,V)$
+\end{center}
+
+for the homotopy classes of maps from $U$ to $V$, where the basepoint would be the null map.
+
+\begin{proposition}
+	Let $W \in An_\star$ be a pointed anima.
+	\itemize 
+\item Every cofiber sequence $X \rightarrow Y \rightarrow Z$ induces a fiber sequence of pointed mapping animae 
+	\begin{center}
+	$Hom_{An_\star}(Z,W) \rightarrow Hom_{An_\star}(Y,W) \rightarrow Hom_{An_\star}(X,W)$
+	\end{center}
+	where the maps in between are just precomposition with the maps from the cofiber sequence. This also induces an exact sequence of pointed sets by taking path components.
+\item Every fiber sequence $X \rightarrow Y \rightarrow Z$ induces a fiber sequence of pointed mapping animae
+	\begin{center}
+	$Hom_{An_\star}(W,X) \rightarrow Hom_{An_\star}(W,Y) \rightarrow Hom_{An_\star}(W,Z)$
+	\end{center}
+	where the maps in between are just postcomposition with the maps from the fiber sequence. This also induces an exact sequence of pointed sets by taken the path components.
+\end{proposition}
 
 \newpage
 % ------------------------------------------------------------------------------
