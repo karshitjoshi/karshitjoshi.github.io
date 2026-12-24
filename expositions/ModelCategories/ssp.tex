@@ -79,11 +79,14 @@
 % ------------------------------------------------------------------------------
 
 \section{Preliminaries}
-This is an exposition written by me to take notes of what I read about Model Categories and certain ideas that I think are very useful while reading Model Categories.Any mistakes made in this exposition is purely mine and please report them to [karshitkjoshi@cmi.ac.in].I am mostly using "Homotopical Algebra" by Daniel Quillen\cite{Qui},"Model Categories" by Mark Hovey\cite{Hov} and "Categorical Homotopy Theory" by Emily Riehl\cite{Rhl} as my primary resources to read about the topic from, and will try my best to mention any other resources that I use along the way in the bibliography.(11th October 2026) I have decided that I shall write about infinity categories and its relation to topological spaces along with model categories and also focus on quasi-category model of infinity category, for which my primary resource is this playlist of this course\cite{High} and "A short course on Infinity Categories" by Moritz Groth\cite{Short}.I am grateful to Chennai Mathematical Institute to expose me to the resources and wonderful people that helped me during this writing
+This is an exposition written by me to take notes of what I read about Model Categories and certain ideas that I think are very useful while reading Model Categories.Any mistakes made in this exposition is purely mine and please report them to [karshitkjoshi@cmi.ac.in].I am mostly using "Homotopical Algebra" by Daniel Quillen\cite{Qui},"Model Categories" by Mark Hovey\cite{Hov} and "Categorical Homotopy Theory" by Emily Riehl\cite{Rhl} as my primary resources to read about the topic from, and will try my best to mention any other resources that I use along the way in the bibliography.(11th October 2026) I have decided that I shall write about infinity categories and its relation to topological spaces along with model categories and also focus on quasi-category model of infinity category, for which my primary resource is this playlist of this course\cite{High} and "A short course on Infinity Categories" by Moritz Groth\cite{Short}. I eventually ended up using the wonderful exposition written by Bastian Cnossen\cite{BnC} for my study of Stable Homotopy Theory.I am grateful to Chennai Mathematical Institute to expose me to the resources and wonderful people that helped me during this writing
 
 I am very grateful to Prof. Aditya Karnataki, who encouraged me to write this exposition and introducing me to writing exposition which led me to find an appreciation for writing mathematical expositions.
 
 I am also very grateful to Prof. Ronno Das, who guided me through stable homotopy theory and operads which helped deepen my understanding which I hope reflects in the exposition. I might try to expand this exposition into Stable Homotopy Theory under his guidance.
+
+ABSOLUTELY NO AI WAS USED IN THE WRITING OF THIS EXPOSITION.
+
 \newpage
 
 \section{Derived Functors}
@@ -972,6 +975,248 @@ for the homotopy classes of maps from $U$ to $V$, where the basepoint would be t
 	\end{center}
 	where the maps in between are just postcomposition with the maps from the fiber sequence. This also induces an exact sequence of pointed sets by taken the path components.
 \end{proposition}
+
+The proof is pretty clear as it just comes from the fact that the hom functor preserves colimits and the rest just follows pretty nicely. Now using fiber and cofiber sequences, we can define the suspensions and loop functors on $An_\star$.
+
+\begin{definition}
+	Consider a pointed anima $X \in An_\star$. Its loop anima $\Omega X$ is defined as the fiber of the unique map $0 \rightarrow X$. Which can also be viewed as the homotopy pullback.
+	\newline
+	Its suspension anima $\Sigma X$ is defined as the cofiber of the unique map $X \rightarrow 0$. Which can also be viewed as the homotopy pushout.
+\end{definition}
+
+\begin{proposition}
+	The functor $\Sigma$ is the left adjoint to $\Omega$.
+	Proof:
+	% https://q.uiver.app/#q=WzAsOCxbMCwwLCJIb20oWCxcXE9tZWdhIFkpIl0sWzEsMCwiSG9tKFgsMCkiXSxbMSwxLCJIb20oWCxZKSJdLFswLDEsIkhvbShYLDApIl0sWzIsMCwiSG9tKFxcU2lnbWEgWCxZKSJdLFsyLDEsIkhvbSgwLFkpIl0sWzMsMCwiSG9tKDAsWSkiXSxbMywxLCJIb20oWCxZKSJdLFswLDFdLFsxLDJdLFswLDNdLFszLDJdLFs0LDVdLFs0LDZdLFs2LDddLFs1LDddXQ==
+\[\begin{tikzcd}
+	{Hom(X,\Omega Y)} & {Hom(X,0)} & {Hom(\Sigma X,Y)} & {Hom(0,Y)} \\
+	{Hom(X,0)} & {Hom(X,Y)} & {Hom(0,Y)} & {Hom(X,Y)}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-2, to=2-2]
+	\arrow[from=1-3, to=1-4]
+	\arrow[from=1-3, to=2-3]
+	\arrow[from=1-4, to=2-4]
+	\arrow[from=2-1, to=2-2]
+	\arrow[from=2-3, to=2-4]
+\end{tikzcd}\]
+Notice that both the above diagrams without the top-left object are homotopy equivalent thus their homotopy pullbacks must also be homotopy equivalent.
+\end{proposition}
+
+The proofs here are pretty simple rather than the long unmotivated proofs which hide a lot of details by obfuscating it, in model categories.
+
+\begin{definition}
+	Let $(X_i)_{i \in I}$ be a collection of animae. Their coproduct in $An_\star$ is called the wedge and it is denoted by $\bigvee\limits_{i \in I} X_i$. Heuristically thinking, it can easily constructed via gluing all the basepoints, which is precisely how it is actually constructed. It is part of the following pushout square.
+	% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXGJpZ3NxY3VwXFxsaW1pdHNfe2kgXFxpbiBJfSBcXHN0YXIiXSxbMSwwLCJcXGJpZ3NxY3VwXFxsaW1pdHNfe2kgXFxpbiBJfSBYX2kiXSxbMSwxLCJcXGJpZ3dlZGdlXFxsaW1pdHNfe2kgXFxpbiBJfSBYX2kiXSxbMCwxLCJcXHN0YXIiXSxbMCwxXSxbMSwyXSxbMCwzXSxbMywyXV0=
+\[\begin{tikzcd}
+	{\bigsqcup\limits_{i \in I} \star} & {\bigsqcup\limits_{i \in I} X_i} \\
+	\star & {\bigvee\limits_{i \in I} X_i}
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-2, to=2-2]
+	\arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+	Let X and Y be pointed animae. Their smash product is the pointed anima
+	\begin{center}
+		$X \wedge Y := \textbf{cofib}(X \vee Y \rightarrow X \times Y)$
+	\end{center}
+	where the above made is induced by the following maps, $x \mapsto (x,0)$ and $y \mapsto (0,y)$.
+\end{definition}
+
+[The Accumulated Debt Strikes Back]
+
+\begin{proposition}
+	The functor $\prod_{\infty}: Top_\star \rightarrow An_\star$ satisfies the following properties.
+	\itemize
+\item Given a map $f:(X,x) \rightarrow (Y,y)$ between spaces which have the homotopy type of a cell complex, the unreduced homotopy cofiber C(f), pointed by its cone point, satisfies $\prod_\infty (C(f)) \cong cofib(\prod_\infty(f))$.
+\item If X has the homotopy type of a cell complex, the unreduced suspension SX, pointed by either cone points, satisfies $\prod_\infty(SX) \cong \Sigma \prod_\infty(X)$.
+\item The wedge commutes with the functor $\prod_\infty$.
+\item The loop space functor commutes with the functor $\prod_\infty$.
+\item Given a map $f$ with the homotopy fiber $F_f$ over the basepoint, there is an isomorphism $\prod_\infty(\Omega X) \cong \Omega \prod_\infty(X)$.
+\end{proposition}
+
+\begin{definition}
+	We now define the homotopical n-sphere $S^n \in An_\star$ inductively by setting $S^0 := \star \sqcup \star$. This is essentially the same definition of n-spheres as in usual topological spaces which is precisely why $\prod_\infty(S^n) \simeq S^n$.
+\end{definition}
+
+I guess that was a lot of conversion of old language into our new framework. We shall now put all of this to use by using the same heuristics from theorems and proofs from the old language into our new framework. Now we proceed to study homotopy groups of animae.
+
+\begin{definition}
+	Let X be a pointed animae. Then we define the nth-homotopy group of X as $\pi_n(X) := [S^n,X]_\star$. Also, due to the adjunction we previously mentioned, $\pi_n(X) \cong \pi_0(\Omega^n X)$.
+\end{definition}
+
+\begin{proposition}
+	Let X be a pointed anima. Then $\Sigma X$ is a cogroup object in the homotopy category $Ho(An_\star)$, by the following maps.
+	\itemize{
+\item $\Sigma X \rightarrow \star$
+\item pinch$:\Sigma X \rightarrow \Sigma X \vee \Sigma X$
+\item inverse$: \Sigma X \rightarrow \Sigma X$}
+
+	where the pinch map is just collapsing $X \times {i}$ where $i$ is not 1 or 0, and the inverse map is just $(x,i) \mapsto (x,1-i)$. If we identify $\Sigma X$ in the usual way of the reduced suspension construction of X.
+\end{proposition}
+
+\begin{proposition}
+	Let X be a pointed anima. Then $\Omega X$ is a group object in the homotopy category $Ho(An_\star)$, by the following maps.
+	\itemize{
+\item e: $\star \rightarrow \Omega X$ this map highlights the constant loop at the basepoint of X.
+\item $\circ : \Omega X \times \Omega X \rightarrow \Omega X$, where this is just composition of the given two loops.
+\item i: $\Omega X \rightarrow \Omega X$, where this is just inverting the loop, which we are allowed to do because $\Omega X$ is an infinity groupoid.
+	}
+
+	This is enough to derive the fact that higher homotopy groups have a natural group structure (due to iterated loop functors) and they are abelian using the Eckmann-Hilton Argument. [PROOF TO BE WRITTEN].
+\end{proposition}
+
+\begin{proposition}
+	Given a fiber sequence $F \xrightarrow{i} E \xrightarrow{p} B$ in $An_\star$, there is a sequence,
+	% https://q.uiver.app/#q=WzAsOCxbNSwwLCJGIl0sWzYsMCwiRSJdLFs3LDAsIkIiXSxbNCwwLCJcXE9tZWdhIEIiXSxbMywwLCJcXE9tZWdhIEUiXSxbMiwwLCJcXE9tZWdhIEYiXSxbMSwwLCJcXE9tZWdhXjIgQiJdLFswLDAsIlxcY2RvdCBcXGNkb3QgXFxjZG90Il0sWzcsNiwiXFxPbWVnYV4yIHAiXSxbNiw1LCItIFxcT21lZ2EgXFxkZWx0YSJdLFs1LDQsIi1cXE9tZWdhIGkiXSxbNCwzLCItXFxPbWVnYSBwIl0sWzMsMCwiXFxkZWx0YSJdLFswLDEsImkiXSxbMSwyLCJwIl1d
+\[\begin{tikzcd}
+	{\cdot \cdot \cdot} & {\Omega^2 B} & {\Omega F} & {\Omega E} & {\Omega B} & F & E & B
+	\arrow["{\Omega^2 p}", from=1-1, to=1-2]
+	\arrow["{- \Omega \delta}", from=1-2, to=1-3]
+	\arrow["{-\Omega i}", from=1-3, to=1-4]
+	\arrow["{-\Omega p}", from=1-4, to=1-5]
+	\arrow["\delta", from=1-5, to=1-6]
+	\arrow["i", from=1-6, to=1-7]
+	\arrow["p", from=1-7, to=1-8]
+\end{tikzcd}\]
+where each consecutive triple forms a fiber sequence.
+
+Proof:
+
+One of the key points is to construct the $\delta$ map from a given fiber sequence. First notice that since FEB is a fiber sequence, $F \simeq E \times_B \star$ or F is the fib(g). Hence, for each loop in B based at the basepoint. I need to give you a point of E such that its image under p belongs in the path component of the basepoint because, that is precisely F.
+
+
+The way we can achieve that, is by taking the lift of the loop in B to a path in E originating from the basepoint of E (Assuming p is a fibration). The point I give you is the endpoint of that path. This will be our map $\delta$. Checking that this works is very easy.
+\end{proposition}
+
+Please note that the above proof is very hands-on way to give the proof but "infinity-categorically", the proof may appear to be very trivial. Which is just taking the zero maps from $\Omega B$ to $E$ and $0$, which will induce the map $\delta$ from $\Omega B$ to $F$. We will now witness why the above proposition is very useful, as you may have guessed, it helps in computing homotopy groups.
+
+\begin{proposition}
+	A fiber sequence $F \xrightarrow{i} E \xrightarrow{p} B$ of pointed animae induces a long exact sequence of homotopy groups.
+	% https://q.uiver.app/#q=WzAsOCxbNSwwLCJcXHBpXzAgKEYpIl0sWzYsMCwiXFxwaV8wKEUpIl0sWzcsMCwiXFxwaV8wKEIpIl0sWzQsMCwiXFxwaV8xIChCKSJdLFszLDAsIlxccGlfMSggRSkiXSxbMiwwLCJcXHBpXzEoRikiXSxbMSwwLCJcXHBpXzIoIEIpIl0sWzAsMCwiXFxjZG90IFxcY2RvdCBcXGNkb3QiXSxbNyw2XSxbNiw1LCJcXGRlbHRhX1xcc3RhciJdLFs1LDRdLFs0LDNdLFszLDAsIlxcZGVsdGFfXFxzdGFyIl0sWzAsMV0sWzEsMl1d
+\[\begin{tikzcd}[column sep=small]
+	{\cdot \cdot \cdot} & {\pi_2( B)} & {\pi_1(F)} & {\pi_1( E)} & {\pi_1 (B)} & {\pi_0 (F)} & {\pi_0(E)} & {\pi_0(B)}
+	\arrow[from=1-1, to=1-2]
+	\arrow["{\delta_\star}", from=1-2, to=1-3]
+	\arrow[from=1-3, to=1-4]
+	\arrow[from=1-4, to=1-5]
+	\arrow["{\delta_\star}", from=1-5, to=1-6]
+	\arrow[from=1-6, to=1-7]
+	\arrow[from=1-7, to=1-8]
+\end{tikzcd}\]
+
+PROOF: Just apply the $\pi_0 \simeq [S^0,]$ functor to the previous proposition.
+\end{proposition}
+
+Similar to the long exact sequence of loop spaces, we have a long exact sequence of suspensions if we are given a cofiber sequence.
+
+\begin{proposition}
+	Given a cofiber sequence $X \xrightarrow{f} Y \xrightarrow{g} Z$ in $An_\star$ , there is a sequence of the following form, in which every consecutive triple forms a cofiber sequence.
+% https://q.uiver.app/#q=WzAsOCxbNSwwLCJGIl0sWzYsMCwiRSJdLFs3LDAsIkIiXSxbNCwwLCJcXFNpZ21hIEIiXSxbMywwLCJcXFNpZ21hIEUiXSxbMiwwLCJcXFNpZ21hIEYiXSxbMSwwLCJcXFNpZ21hXjIgQiJdLFswLDAsIlxcY2RvdCBcXGNkb3QgXFxjZG90Il0sWzYsNywiXFxTaWdtYV4yIHAiLDJdLFs1LDYsIi0gXFxTaWdtYSBcXGRlbHRhIiwyXSxbNCw1LCItXFxTaWdtYSBpIiwyXSxbMyw0LCItXFxTaWdtYSBwIiwyXSxbMCwzLCJcXGRlbHRhIiwyXSxbMSwwLCJpIiwyXSxbMiwxLCJwIiwyXV0=
+\[\begin{tikzcd}[column sep=scriptsize]
+	{\cdot \cdot \cdot} & {\Sigma^2 B} & {\Sigma F} & {\Sigma E} & {\Sigma B} & F & E & B
+	\arrow["{\Sigma^2 p}"', from=1-2, to=1-1]
+	\arrow["{- \Sigma \delta}"', from=1-3, to=1-2]
+	\arrow["{-\Sigma i}"', from=1-4, to=1-3]
+	\arrow["{-\Sigma p}"', from=1-5, to=1-4]
+	\arrow["\delta"', from=1-6, to=1-5]
+	\arrow["i"', from=1-7, to=1-6]
+	\arrow["p"', from=1-8, to=1-7]
+\end{tikzcd}\]
+
+Proof: Again the delta map is the one thing we require. Again, notice that $F \simeq E \sqcup_B \star$ or F is cofib(p). Now, for a map $\delta$. You shall give me a point in $Y \sqcup_X \star$ and I must give you a point in the reduced suspension of X. That can be simply achieved by sending all point in Y to the basepoint of $\Sigma X$. This will cause any map to factor through the homotopy quotient and vice versa. Notice that the homotopy quotient is equivalent to the unreduced suspension with one of the cone tips as the basepoint which has a natural map to the reduced suspension which is again a homotopy quotient map, which will give us the $\delta$ map using the universal property of homotopy quotients.
+\end{proposition}
+
+This essentially just concludes our discussion on homotopy groups of animae. We shall now move onto the discussion of (co)homology theories for animae.
+
+\section{Stable Homotopy Theory}
+
+\subsection{Cohomology Theories and Spectra}
+
+First we shall do a quick remembering of what is a homology and cohomology theory for us and work ahead from it.
+
+\begin{definition}
+	A reduced homology theory is a pair $(E_\star,\sigma)$ consisting of a functor and a natural transformation which is called the suspension isomorphism.
+	\begin{center}
+		$E_\star : An_\star \rightarrow Ab^{\mathbb{Z}}$ and $\sigma : E_\star(-) \xrightarrow{\sim} E_{\star + 1} (\Sigma(-))$
+	\end{center}
+	which must satisfy the following axioms:
+	\itemize{
+	\item For every collection $(X_i)_{i \in I}$ of pointed animae, the canonical map is an isomorphism.
+		\begin{center}
+			$\bigoplus\limits_{i \in I} E_\star(X_i) \rightarrow E_\star(\bigvee\limits_{i \in I} X_i)$
+		\end{center}
+	\item For every cofiber sequence $X \xrightarrow{f} Y \xrightarrow{g} Z$ in $An_\star$, the sequence of abelian groups is exact in every degree. 
+		\begin{center}
+			$E_\star(X) \xrightarrow{f_\star} E_\star(Y) \xrightarrow{g_\star} E_\star(Z)$
+		\end{center}
+	}
+
+	One can dually define a reduced cohomology theory which just requires the functor $E^\star$ to be from $An_\star^{op}$ to $Ab^{\mathbb{Z}}$ whose effect ripples into the axioms in the form that direct sum will change into a direct product in the first axiom and you will require a cofiber sequence instead of a fiber sequence.
+\end{definition}
+
+One may use the previously mentioned long exact sequence of suspensions from a cofiber sequence in the above context to obtain a long exact sequence of homology or cohomology groups. This makes calculating homology and cohomology groups much easier as now you can use pushout/pullbacks to decompose homology/cohomology groups of your space into homology/cohomology groups of the subspace which will help you to compute homology/cohomology groups of the total space by using the long exact sequence of suspensions and applying the functor $E_\star$.
+
+We shall now study the relation between Cohomology Theories and Spectra. First, how every spectrum determines a reduced cohomology theory. Oh they have been hyped for me for so long.
+
+\begin{definition}
+	A spectrum E is a sequence of pointed anima together with isomorphisms, for all $m \geq 0$. We call $\sigma_m$ the structure maps of E.
+	\begin{center}
+		$\sigma_m : E_m \xrightarrow{\sim} \Omega E_{m+1}$
+	\end{center}
+	For convenience we denote $E_k := \Omega^{-k} E_0$. For further visualisation, one can try to understand the equivalence between the above convention and the below diagram.
+	% https://q.uiver.app/#q=WzAsOCxbMCwwLCJFXzAiXSxbMSwwLCJFXzEiXSxbMiwwLCJFXzIiXSxbMywwLCJcXGNkb3QgXFxjZG90IFxcY2RvdCJdLFs0LDAsIkVfe2stMX0iXSxbNSwwLCJFX3trfSJdLFs2LDAsIkVfe2srMX0iXSxbNywwLCJcXGNkb3QgXFxjZG90IFxcY2RvdCJdLFsxLDAsIlxcT21lZ2EiLDJdLFsyLDEsIlxcT21lZ2EiLDJdLFszLDIsIlxcT21lZ2EiXSxbNCwzLCJcXE9tZWdhIl0sWzUsNCwiXFxPbWVnYSIsMl0sWzYsNSwiXFxPbWVnYSJdLFs3LDZdLFs1LDAsIlxcT21lZ2FeayIsMix7ImN1cnZlIjotNX1dLFs1LDEsIlxcT21lZ2Fee2stMX0iLDIseyJjdXJ2ZSI6LTN9XSxbNSwyLCJcXE9tZWdhIF57ay0yfSIsMCx7ImN1cnZlIjo0fV1d
+\[\begin{tikzcd}[column sep=scriptsize]
+	{E_0} & {E_1} & {E_2} & {\cdot \cdot \cdot} & {E_{k-1}} & {E_{k}} & {E_{k+1}} & {\cdot \cdot \cdot}
+	\arrow["\Omega"', from=1-2, to=1-1]
+	\arrow["\Omega"', from=1-3, to=1-2]
+	\arrow["\Omega", from=1-4, to=1-3]
+	\arrow["\Omega", from=1-5, to=1-4]
+	\arrow["{\Omega^k}"', curve={height=-30pt}, from=1-6, to=1-1]
+	\arrow["{\Omega^{k-1}}"', curve={height=-18pt}, from=1-6, to=1-2]
+	\arrow["{\Omega ^{k-2}}", curve={height=24pt}, from=1-6, to=1-3]
+	\arrow["\Omega"', from=1-6, to=1-5]
+	\arrow["\Omega", from=1-7, to=1-6]
+	\arrow[from=1-8, to=1-7]
+\end{tikzcd}\]
+NOTE: the $\sigma$ is treated as an equality instead of equivalence for above diagram.
+\end{definition}
+
+Now, we shall try to define a morphism between spectra.
+
+\begin{definition}
+	Let E and F be spectra. A morphism of spectra $f: E \rightarrow F$ consists a collection of pointed map, $f_m: E_m \rightarrow F_m$, such that, every square of the following form commutes.
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJFX20iXSxbMSwwLCJcXE9tZWdhIEVfe20rMX0iXSxbMSwxLCJcXE9tZWdhIEZfe20rMX0iXSxbMCwxLCJGX20iXSxbMCwxLCJcXHNpZ21hX20iXSxbMSwyLCJcXE9tZWdhIGZfe20rMX0iXSxbMCwzLCJmX20iLDJdLFszLDIsIlxcdGF1X20iLDJdXQ==
+\[\begin{tikzcd}
+	{E_m} & {\Omega E_{m+1}} \\
+	{F_m} & {\Omega F_{m+1}}
+	\arrow["{\sigma_m}", from=1-1, to=1-2]
+	\arrow["{f_m}"', from=1-1, to=2-1]
+	\arrow["{\Omega f_{m+1}}", from=1-2, to=2-2]
+	\arrow["{\tau_m}"', from=2-1, to=2-2]
+\end{tikzcd}\]
+We can take a certain convention here aswell such that it agrees with the previous convention of spectra, which is $f_k := \Omega^{-k} f_0 : E_k \rightarrow F_k$.
+\end{definition}
+
+Now we actually witness the relation between cohomology theories and spectra.
+
+\begin{definition}
+	Let E be a spectrum and let $X \in An_\star$ be a pointed anima. For $k \in \mathbb{Z}$, then we define the reduced E-cohomology of X by 
+	\begin{center}
+		$E^k(X) := [X,E_k]_\star$
+	\end{center}
+	This is indeed a reduced cohomology theory.
+	Proof: \itemize{
+	\item $[X,E_k]_\star$ has a natural group structure.
+	\item $E^k(X) = [X,E_k]_\star \xrightarrow{\cong} [X,\Omega E_{k+1}]_\star \xrightarrow{\cong} [\Sigma X, E_{k+1}] = E^{k+1}(\Sigma X)$
+	\item $E^k(\bigvee\limits_{i \in I} X_i) = [\bigvee\limits_{i \in I} X_i,E_k]_\star \cong \prod\limits_{i \in I} [X_i,E_k]_\star = \prod\limits_{i \in I} E^k(X_i)$.
+	}
+\end{definition}
+
+[A huge monologue required to justify the above definition and where they came from.]
 
 \newpage
 % ------------------------------------------------------------------------------

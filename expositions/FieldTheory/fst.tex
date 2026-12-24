@@ -16,6 +16,7 @@
 \colorlet{LightGray}{White!90!Periwinkle}
 \colorlet{LightOrange}{Orange!15}
 \colorlet{LightGreen}{Green!15}
+\colorlet{LightBlue}{Blue!15}
 
 \newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
 
@@ -30,6 +31,10 @@
 \declaretheoremstyle[name=Principle,]{prcpsty}
 \declaretheorem[style=prcpsty,numberlike=theorem]{principle}
 \tcolorboxenvironment{principle}{colback=LightGreen}
+
+\declaretheoremstyle[name=Definition,]{prcpsty}
+\declaretheorem[style=prcpsty,numberlike=theorem]{definition}
+\tcolorboxenvironment{definition}{colback=LightBlue}
 
 \setstretch{1.2}
 \geometry{
@@ -75,8 +80,100 @@ All the mistakes made in these notes are completely mine and you may email me ab
 %I am extremely grateful to Prof. Ronak Soni for providing this opportunity to learn and cover this book under his guidance which could not have been possible without him. Seriously, the index of the book was really really scary to me so I never tried opening it further even read it until we started the reading project.
 I am very grateful to Prof. Ronak Soni for his guidance, ideas and time during the discussions and the reading project as a whole.
 
+
+ABSOLUTELY NO AI WAS USED IN THIS WRITING OF EXPOSITION.
+
+
 \newpage
 \section{Bordism and Topological Field Theories}
+
+Firstly, because of dealing with field theories which are mostly deal with smooth variational systems. We want to consider an alternative to the tools we have in algebraic topology which deal with simplices and replace them with smooth manifolds. Homotopies are to be replaced by bordisms and cycles with injections of closed smooth manifolds instead of simplices. The boundary map is just the restriction of the said injection of a compact manifold to the boundary of the compact manifold. We call a manifold closed if it is compact and has no boundary. Before we lose ourselves in heuristics, we shall try to properly define what precisely is a bordism.
+
+\begin{definition}
+	Let $Y_0, Y_1$ be a closed d-manifold. A bordism $(X,p,\theta_0,\theta_1)$ from $Y_0$ to $Y_1$ consists of a compact $(d+1)$-manifold X with boundary, a partition $p: \partial X \rightarrow \{0,1\}$ of $\partial X$, and embeddings $\theta_0 : [0,1) \times Y_0 \rightarrow X$ , $\theta_1 : (-1,0] \times Y_1 \rightarrow X$, with disjoint images such that $\theta_i (0,Y_i) = (\partial X)_i$, where $(\partial X)_i = p^{-1}(i)$. 
+
+	$(\partial X)_0$ is known as incoming boundary and $(\partial X)_1$ is known as the outgoing boundary.
+\end{definition}
+
+A few facts to remember so that the definition becomes much more natural to you. $\theta_i$ is a diffeomorphism onto its image, which is a collar neighbourhood of $(\partial X)_i$. p is supposed to partition X in such a way that you have a legitimate way to say which is the incoming and what is the outgoing boundary, which is the only purpose it serves in this definition. Because of there existing a flow inside X, one can define a "dual" manifold which is just reversing this flow, i.e. replacing p with (1-p), so that the incoming boundary becomes the outgoing boundary and vice versa.
+
+Note that the above definition does not require there to be a balance between the incoming and outgoing boundaries. It is definitely possible that all boundaries are incoming or outgoing.
+
+\begin{definition}
+	Closed d-manifolds $Y_0,Y_1$ are bordant if there exists a bordism X from $Y_0$ to $Y_1$. This induces an equivalence relation on the category of d-smooth manifolds where transitivity is dealt via taking the pushout squares via outgoing and incoming boundaries.
+
+We denote the set of equivalence classes under the above equivalence relation by $\Omega_d$. We consider this to be a pointed set by considering the empty manifold as the basepoint.
+
+The disjoint union/coproduct of d-smooth manifolds respects the bordism equivalence relation thus, it turns $(\Omega_d,\sqcup)$ into a commutative monoid with empty manifold as the identity.
+\end{definition}
+
+\begin{definition}
+	A null bordant manifold is a manifold which is bordant to the empty manifold. A very fun exercise: $(\Omega_d,\sqcup)$ is actually an abelian group by proving that $Y \sqcup Y$ is actually null bordant via the manifold $Y \times [0,1]$.i.e. the inverse of a manifold is just the manifold with the opposite orientation for boundary in some sense.
+\end{definition}
+
+There is a general question of orientation that must be answered in some way. There we make the following convention that whenever we talk about oriented manifolds in the using the above definitions, we shall refer to the abelian group as $\Omega_d(SO)$ and when we are not considering orientation then we write the abelian group as $\Omega_d(O)$.
+
+\begin{definition}
+	A classical bordism invariant of oriented manifolds is a  group homomorphism $f: \Omega_d(SO) \rightarrow G$, where G is any group.
+\end{definition}
+
+Now, we are going to categorify the entire bordism and convert the set of equivalence classes of bordant manifolds into a category. This process is often known as categorification.
+
+\begin{definition}
+	Fix $n \in \mathbb{Z}^{\geq 0}$. The bordism category $Bord_{<n-1,n>}$ is a symmetric monoidal category in the following manner.
+	\itemize{
+	\item Objects are closed (n-1)-manifolds.
+	\item Morphism in our category between objects $Y_0,Y_1$ are diffeomorphism classes of bordism $X: Y_0 \rightarrow Y_1$.
+	\item Composition of morphisms is by pushouts/gluing incoming and outgoing boundaries.
+	\item For each object, there is an identity bordism $[0,1] \times Y$ is the identity morphism.
+	\item the monoidal product is disjoint union/coproduct.
+	\item the empty manifold is the monoidal unit.
+	}
+\end{definition}
+
+Even though the objects in our category are $(n-1)$-manifolds. We really just want to think of them as boundaries of higher manifolds which are the actual entity to study, which is why we turned the $n$-manifolds into maps via bordisms.
+
+Let $Vect_{\mathbb{C}}$ be the symmetric monoidal category whose objects are complex vector spaces and linear maps. The monoidal product is the tensor product of vector spaces. The following definition "categorifies" the previous definition of a classical bordism invariant, which is something we shall try to justify soon.The following definition is of a topological field theory.
+
+\begin{definition}
+	An n-dimensional topological field theory is a symmetric monoidal functor
+	\begin{center}
+		$F: Bord_{<n-1,n>} \rightarrow Vect_{\mathbb{C}}$
+	\end{center}
+\end{definition}
+
+Why is this is a categorification of the classical bordism invariant should be obvious now. The map/functor is meant to classify objects upto some property for you. Therefore, it is meant to classify objects via some "computation" which is precisely this functor. That is inherently what purpose it serves but just framed in a much more categorical fashion. Therefore, it is not wierd to call this the "categorification" of classical bordism invariant.
+
+To put it more concretely. This functor assigns to each (n-1)-manifold a $\mathbb{C}$-vectorspace and each bordism a linear map between vector spaces, disjoint union of manifolds to tensor product of vector spaces, the empty manifold to $\mathbb{C}$. This is enough to tell you that a closed n-manifold goes to a complex number because a closed n-manifold must go to a linear map between $\mathbb{C}$ and $\mathbb{C}$ which is just characterized bya linear map which is interesting because you can now characterise all maps upto F between the empty manifolds via a single object which is the preimage of $\mathbb{C}$ under F.
+
+To continue addition of physics terminology, image of a (n-1)-manifold under the functor is called state space and image of a bordism aka (n)-manifold under this functor is called the partition function, which would be the linear map.
+
+A key observation is that every object in our category is dualizable ,i.e. every object in our category as a dual in the earlier flow sense. [Fill in the details] This helps us to say to the symmetric monoidal functors behave well with duals ,i.e. they send dual of objects to dual of the image of the object under F. Now, since double duals of objects in our category acts by identity morphism. The same must also happen to objects under functor F, thus image of objects under the F must be finite dimensional.
+
+\begin{proposition}
+	Let $F: Bord_{<n-1,n>} \rightarrow Vect_{\mathbb{C}}$ be a topological field theory. Then for all objects in $Bord_{<n-1,n>}$, the vector space F(Y) is a finite dimensional vector space.
+\end{proposition}
+
+Next, we shall look at an actual example of a topological field theory !! how exciting. The actual example is from a high energy physics literature which appears in the paper of Dijkgraff-Witten of finite gauge theory. I will try my best to justice to it. Here, we go into the definitions.
+
+\begin{definition}
+	Fix a finite group G. For any topological space S there is an associated groupoid $Bun_{G}(S)$. whose objects are principle G-bundles over S and whose morphisms are isomorphisms of G-Bundles covering $id_S$. The finite gauge theory is defined in the following sense.
+	\begin{center}
+		$\mathbb{G}(Y) = Hom(Bun_G(Y),\mathbb{C})$.
+	\end{center}
+	where Y is an object of $Bord_{<n-1,n>}$.
+\end{definition}
+
+NEED TO WRITE WHAT INVARIANT DOES THE ABOVE THING ENCAPSULATES.
+
+Due to our categorification, we have higher categorifications for the collection of topological field theories, which is just the functor category.
+\begin{center}
+	$TFT_{<n,n-1>} = Hom(Bord_{<n-1,n>},Vect_{\mathbb{C}})$
+\end{center}
+
+The functor category itself inherits the symmetric monoidal structure from $Vect_{\mathbb{C}}$. By taking pointwise tensor product and the functor named "Tensor Unit Theory"\footnote{funny name, it confused the hell out of me as a math student the first time i saw it until i understood it} which is the functor which sends every object to $\mathbb{C}$. The set of morphisms between any two functors is the set of natural transformations between them.
+
+The book out of nowhere without proof claims that $TFT_{<n-1,n>}$ is infact an groupoid.
 
 \newpage
 
